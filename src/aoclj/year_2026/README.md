@@ -6,3 +6,4 @@
 
 | Day | Difficulty | Stars | Links | Tags |
 |:---: | :---: | :---: | :---: | :----: |
+[Dusty Shed](http://www.adventofcode.com/2026/day/1)||:skull:|[day_01.clj](/src/aoclj/year_2026/day_01.clj)|
