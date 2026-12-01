@@ -2,11 +2,11 @@
   ^{:title      "Dusty Shed",
     :doc        "Module for solving Advent of Code 2026 Day 1 problem.",
     :url        "http://www.adventofcode.com/2026/day/1",
-    :difficulty :todo,
+    :difficulty :xs,
     :year       2026,
     :day        1,
-    :stars      0,
-    :tags       []}
+    :stars      2,
+    :tags       [:frequency]}
   aoclj.year-2026.day-01
   (:require [aoclj.helpers.io :as io]
             [hyperfiddle.rcf :as rcf]))
