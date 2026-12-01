@@ -1,5 +1,6 @@
 (ns aoclj.year-2026.solver
-  (:require [aoclj.helpers.io :refer [read-input-data]]))
+  (:require [aoclj.helpers.io :refer [read-input-data]]
+            [aoclj.year-2026.day-01 :as day-01]))
 
 (def ^:const year 2026)
 
@@ -7,4 +8,5 @@
   [day]
   (let [read-input (partial read-input-data year)]
     (case day
+      1 (day-01/solve (read-input day))
       (format "[ERROR] %s/%s was not solved" year day))))
