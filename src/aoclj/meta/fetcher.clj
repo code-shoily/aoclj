@@ -28,7 +28,8 @@
            (format year day)
            (http/get {:headers (merge {"User-Agent" user-agent}
                                       (when session-key
-                                        {:cookie (format "session=%s" session-key)}))})
+                                        {:cookie (format "session=%s"
+                                                         session-key)}))})
            :body)
        (catch Exception _ "[Could not fetch input]")))
 
