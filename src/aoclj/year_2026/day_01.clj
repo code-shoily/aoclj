@@ -13,23 +13,17 @@
 
 (defn parse
   [raw-input]
-  (let [freq (->> raw-input
-                  io/lines
-                  (map parse-long)
-                  frequencies
-                  (sort-by second))
-        [least-3 most-3] ((juxt #(take 3 %) #(take-last 3 %)) freq)]
-    [(map first least-3) (map first most-3)]))
+  (let [sorted-freq      (->> (io/lines raw-input)
+                              (map parse-long)
+                              frequencies
+                              (sort-by second)
+                              (map first))
+        [most-3 least-3] ((juxt #(take-last 3 %)
+                                #(take 3 %))
+                          sorted-freq)]
+    [most-3 least-3]))
 
-(defn part-1
-  [[_ most-3]]
-  (apply * most-3))
-
-(defn part-2
-  [[least-3 _]]
-  (apply * least-3))
-
-(def solve (io/generic-solver part-1 part-2 parse))
+(defn solve [raw-input] (mapv #(apply * %) (parse raw-input)))
 
 (comment
   "<Explore>"
