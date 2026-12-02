@@ -19,16 +19,15 @@
 
 (defn parse [raw-input] (vec (first (io/lines raw-input))))
 
-(defn distance-for
+(defn part-1
   [input]
   (reduce + (map distance-between (cons \r input) input)))
 
-(def part-1 distance-for)
-
 (defn part-2
   [input]
-  (let [optimized-path (sort-by (partial distance-between \r) > input)]
-    (distance-for optimized-path)))
+  (->> input
+       (sort-by (partial distance-between \r) >)
+       part-1))
 
 (def solve (io/generic-solver part-1 part-2 parse))
 
