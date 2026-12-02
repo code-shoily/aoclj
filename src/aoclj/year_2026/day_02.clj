@@ -27,7 +27,7 @@
 
 (defn part-2
   [input]
-  (let [optimized-path (reverse (sort-by (partial distance-between \r) input))]
+  (let [optimized-path (sort-by (partial distance-between \r) > input)]
     (distance-for optimized-path)))
 
 (def solve (io/generic-solver part-1 part-2 parse))
